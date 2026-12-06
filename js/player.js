@@ -14,7 +14,10 @@ function converterParaEmbed(url) {
     return url;
 }
 
-if (aula) {
+if (aula && !aula.liberada) {
+    alert("Esta aula será liberada em breve.");
+    window.location.href = "index.html";
+} else if (aula) {
     document.getElementById("titulo").innerText = aula.titulo;
     document.getElementById("video").src = converterParaEmbed(aula.video);
 
